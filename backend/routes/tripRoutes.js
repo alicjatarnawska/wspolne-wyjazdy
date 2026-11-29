@@ -4,6 +4,8 @@ const tripController = require('../controllers/tripController');
 const authMiddleware = require('../middleware/authMiddleware');
 const planRoutes = require('./planRoutes');
 const taskRoutes = require('./taskRoutes');
+const expenseRoutes = require('./expenseRoutes');
+const fileRoutes = require('./fileRoutes');
 
 //strona główna wyjazdów
 router.post('/', authMiddleware, tripController.createTrip);
