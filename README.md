@@ -42,6 +42,7 @@ W katalogu głównym projektu wykonaj następujące polecenia:
 ```bash
 cd backend
 npm install
+npm install multer
 ```
 
 ### 3. Konfiguracja zmiennych środowiskowych
