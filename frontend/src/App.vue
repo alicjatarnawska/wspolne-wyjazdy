@@ -1,12 +1,8 @@
-
 <script setup>
-// import ref do tworzenia zmiennych reaktywnych
-// computed do obliczania wartości na podstawie innych zmiennych
-// onMounted wykonuje kod po zamontowaniu komponentu
-// onUnmounted wykonuje kod po usunięciu komponentu
+//import funkcji Vue
 import { ref, computed, onMounted, onUnmounted } from 'vue'
 
-// import widoków poszczególnych stron aplikacji
+//import widoków poszczególnych stron aplikacji
 import LoginView from './views/LoginView.vue'
 import RegisterView from './views/RegisterView.vue'
 import HomeView from './views/HomeView.vue'
@@ -15,39 +11,53 @@ import CreateTripView from './views/CreateTripView.vue'
 import ProfileView from './views/ProfileView.vue'
 import TripDetailsView from './views/TripDetailsView.vue'
 
-// pobranie aktualnej ścieżki z adresu URL
+//pobranie aktualnej ścieżki z adresu URL
 const currentPath = ref(window.location.pathname)
 
-// funkcja aktualizująca ścieżkę po zmianie adresu
-function updatePath() {
-  currentPath.value = window.location.pathname
+//sprawdzenie, czy użytkownik jest zalogowany
+function isLoggedIn() {
+  return !!sessionStorage.getItem('token')
 }
 
-// sprawdzenie, czy użytkownik znajduje się
-// na stronie szczegółów konkretnego wyjazdu
+//aktualizacja ścieżki i sprawdzenie dostępu do strony
+function updatePath() {
+  const path = window.location.pathname
+
+  if (!isLoggedIn() && path !== '/login' && path !== '/register') {
+    window.history.replaceState(null, '', '/login')
+    currentPath.value = '/login'
+    return
+  }
+
+  currentPath.value = path
+}
+
+//sprawdzenie, czy użytkownik znajduje się
+//na stronie szczegółów konkretnego wyjazdu
 const isTripDetails = computed(() => {
   return /^\/trips\/\d+\/?$/.test(currentPath.value)
 })
 
-// pobranie ID wyjazdu z adresu URL
-// np. /trips/5 -> tripId = 5
+//pobranie ID wyjazdu z adresu URL
 const tripId = computed(() => {
   if (!isTripDetails.value) return null
 
   return Number(currentPath.value.split('/')[2])
 })
 
-// nasłuchiwanie zmian historii przeglądarki
+//sprawdzenie ścieżki przy uruchomieniu aplikacji
+updatePath()
+
+//nasłuchiwanie zmian historii przeglądarki
 onMounted(() => {
   window.addEventListener('popstate', updatePath)
 })
 
-// usunięcie nasłuchiwania po odmontowaniu komponentu
+//usunięcie nasłuchiwania po odmontowaniu komponentu
 onUnmounted(() => {
   window.removeEventListener('popstate', updatePath)
 })
 </script>
-
 
 <template>
   <!-- rejestracja -->
@@ -78,4 +88,3 @@ onUnmounted(() => {
   <!-- nieznane adresy -->
   <LoginView v-else />
 </template>
-
