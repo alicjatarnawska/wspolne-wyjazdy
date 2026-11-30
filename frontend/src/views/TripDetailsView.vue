@@ -5,6 +5,7 @@ import TripSchedule from '../components/TripSchedule.vue'
 import TripTasks from '../components/TripTasks.vue'
 import TripExpenses from '../components/TripExpenses.vue'
 import TripDocuments from '../components/TripDocuments.vue'
+import TripGallery from '../components/TripGallery.vue'
 
 //pobranie identyfikatora wyjazdu z adresu strony
 const tripId = window.location.pathname.match(/^\/trips\/(\d+)\/?$/)?.[1]
@@ -60,7 +61,8 @@ const tabs = [
   { id: 'members', label: 'Uczestnicy' },
   { id: 'tasks', label: 'Zadania' },
   { id: 'expenses', label: 'Wydatki' },
-  { id: 'documents', label: 'Dokumenty' }
+  { id: 'documents', label: 'Dokumenty' },
+  { id: 'gallery', label: 'Galeria' }
 ]
 const selectedTab = computed(() => tabs.find(t => t.id === activeTab.value))
 
@@ -392,6 +394,10 @@ onMounted(loadTrip)
 
         <section v-else-if="activeTab === 'documents'" class="trip-documents">
           <TripDocuments :trip-id="tripId" />
+        </section>
+
+        <section v-else-if="activeTab === 'gallery'" class="trip-gallery">
+          <TripGallery :trip-id="tripId" />
         </section>
        
       </template>
