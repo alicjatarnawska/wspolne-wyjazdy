@@ -4,6 +4,7 @@ import Sidebar from '../components/Sidebar.vue'
 import TripSchedule from '../components/TripSchedule.vue' 
 import TripTasks from '../components/TripTasks.vue'
 import TripExpenses from '../components/TripExpenses.vue'
+import TripDocuments from '../components/TripDocuments.vue'
 
 //pobranie identyfikatora wyjazdu z adresu strony
 const tripId = window.location.pathname.match(/^\/trips\/(\d+)\/?$/)?.[1]
@@ -387,6 +388,10 @@ onMounted(loadTrip)
 
         <section v-else-if="activeTab === 'expenses'" class="trip-expenses">
           <TripExpenses :trip-id="tripId" />
+        </section>
+
+        <section v-else-if="activeTab === 'documents'" class="trip-documents">
+          <TripDocuments :trip-id="tripId" />
         </section>
        
       </template>

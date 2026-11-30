@@ -261,6 +261,7 @@ function toggle(id) {
   <section class="expenses-view">
     <header class="expenses-header">
       <div>
+        <p class="trip-kicker">WSPÓLNY BUDŻET</p>
         <h2>Wydatki i rozliczenia</h2>
         <p>Kontroluj wspólny budżet i rozliczenia uczestników.</p>
       </div>
