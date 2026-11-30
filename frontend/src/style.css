@@ -6778,3 +6778,47 @@ tr:last-child td {
 .td-plan-list p {
     padding: 4px 10px;
 }
+
+.schedule-section .schedule-document-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: auto;
+    height: auto;
+    padding: 2px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: #365e85;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.schedule-section .schedule-document-icon:hover {
+    background: transparent;
+    color: #284b6d;
+}
+
+.schedule-document-icon svg {
+    width: 15px;
+    height: 15px;
+}
+
+.schedule-pdf-list {
+    display: grid;
+    gap: 6px;
+    max-height: 150px;
+    overflow-y: auto;
+    margin-bottom: 16px;
+}
+
+.td-dialog .schedule-pdf-list button {
+    text-align: left;
+    color: #23233c;
+    overflow-wrap: anywhere;
+}
+
+.td-dialog .schedule-pdf-list .schedule-pdf-active {
+    background: #eaf2f8;
+    border-color: #365e85;
+}

@@ -1,5 +1,5 @@
 <script setup>
-import { ref, computed, watch, onMounted } from 'vue'
+import { ref, computed, watch, onMounted, onBeforeUnmount } from 'vue'
 
 const props = defineProps({
   tripId: { type: [String, Number], required: true },
@@ -259,6 +259,110 @@ async function confirmDelete() {
   }
 }
 
+//pobranie dokumentów przypisanych do aktywności
+const documents = ref([])
+const documentsError = ref('')
+const previewFiles = ref([])
+const previewFile = ref(null)
+const previewUrl = ref('')
+const previewError = ref('')
+const previewBusy = ref(false)
+const previewOpen = ref(false)
+let previewVersion = 0
+let documentsVersion = 0
+const filesBase = computed(() => `/api/trips/${props.tripId}/files`)
+const filesForItem = id => documents.value.filter(file => file.plan_item_id != null && String(file.plan_item_id) === String(id))
+
+async function loadDocuments() {
+  const version = ++documentsVersion
+  documents.value = []
+  documentsError.value = ''
+  try {
+    const data = await request(`${filesBase.value}?category=DOCUMENT`)
+    if (version === documentsVersion) documents.value = data.documents || data.files || []
+  } catch (err) {
+    if (version === documentsVersion) documentsError.value = 'Nie udało się pobrać dokumentów: ' + err.message
+  }
+}
+
+//podgląd i pobieranie plików z autoryzacją
+function clearPreviewUrl() {
+  if (previewUrl.value) URL.revokeObjectURL(previewUrl.value)
+  previewUrl.value = ''
+}
+
+function closePreview() {
+  previewVersion++
+  clearPreviewUrl()
+  previewOpen.value = false
+  previewBusy.value = false
+  previewFile.value = null
+  previewFiles.value = []
+  previewError.value = ''
+}
+
+async function fetchPdf(file, inline = false) {
+  const response = await fetch(`${filesBase.value}/${file.id}/download${inline ? '?inline=true' : ''}`, {
+    headers: { Authorization: `Bearer ${sessionStorage.getItem('token')}` }
+  })
+  if (!response.ok) {
+    const data = await response.json().catch(() => ({}))
+    throw new Error(data.error || `Błąd pobierania (${response.status}).`)
+  }
+  return response.blob()
+}
+
+async function selectPreview(file) {
+  const version = ++previewVersion
+  clearPreviewUrl()
+  previewFile.value = file
+  previewError.value = ''
+  previewBusy.value = true
+  try {
+    const blob = await fetchPdf(file, true)
+    if (version === previewVersion) previewUrl.value = URL.createObjectURL(blob)
+  } catch (err) {
+    if (version === previewVersion) previewError.value = err.message
+  } finally {
+    if (version === previewVersion) previewBusy.value = false
+  }
+}
+
+function openDocuments(item) {
+  closePreview()
+  previewFiles.value = filesForItem(item.id)
+  previewOpen.value = true
+  if (previewFiles.value.length === 1) selectPreview(previewFiles.value[0])
+}
+
+async function downloadPreview() {
+  const file = previewFile.value
+  if (!file || previewBusy.value) return
+  const version = previewVersion
+  previewBusy.value = true
+  previewError.value = ''
+  try {
+    const blob = await fetchPdf(file)
+    if (version !== previewVersion) return
+    const url = URL.createObjectURL(blob)
+    const link = document.createElement('a')
+    link.href = url
+    link.download = file.file_name
+    document.body.appendChild(link)
+    link.click()
+    link.remove()
+    setTimeout(() => URL.revokeObjectURL(url), 1000)
+  } catch (err) {
+    if (version === previewVersion) previewError.value = err.message
+  } finally {
+    if (version === previewVersion) previewBusy.value = false
+  }
+}
+
+watch(() => props.tripId, () => { closePreview(); loadDocuments() })
+onMounted(loadDocuments)
+onBeforeUnmount(() => { documentsVersion++; closePreview() })
+
 watch(() => props.tripId, loadPlan)
 onMounted(loadPlan)
 </script>
@@ -275,6 +379,7 @@ onMounted(loadPlan)
     </header>
 
     <p v-if="error && !showForm && !deleteTarget" class="feedback error" role="alert">{{ error }}</p>
+    <p v-if="documentsError" class="feedback error" role="alert">{{ documentsError }} <button type="button" @click="loadDocuments">Odśwież</button></p>
     <p v-if="success" class="feedback success" role="status">{{ success }}</p>
     <div v-if="loading" class="schedule-empty">Ładowanie harmonogramu...</div>
     <div v-else-if="!days.length" class="schedule-empty">Brak poprawnego zakresu dat wyjazdu.</div>
@@ -324,6 +429,7 @@ onMounted(loadPlan)
               <p v-if="item.description">{{ item.description }}</p>
             </div>
             <div class="single-day-actions">
+              <button v-if="filesForItem(item.id).length" type="button" class="schedule-document-icon" title="Podgląd dokumentów" aria-label="Podgląd dokumentów" @click="openDocuments(item)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h8"/></svg></button>
               <button type="button" @click="openEdit(item)">Edytuj</button>
               <button type="button" class="danger-link" @click="deleteTarget = item; error = ''; success = ''">Usuń</button>
             </div>
@@ -352,7 +458,8 @@ onMounted(loadPlan)
                   <h4>{{ item.title }}</h4>
                   <p v-if="item.description">{{ item.description }}</p>
                   <div class="activity-actions">
-                    <button type="button" @click="openEdit(item)">Edytuj</button>
+                    <button v-if="filesForItem(item.id).length" type="button" class="schedule-document-icon" title="Podgląd dokumentów" aria-label="Podgląd dokumentów" @click="openDocuments(item)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h8"/></svg></button>
+              <button type="button" @click="openEdit(item)">Edytuj</button>
                     <button type="button" class="danger-link" @click="deleteTarget = item; error = ''; success = ''">Usuń</button>
                   </div>
                 </div>
@@ -391,6 +498,23 @@ onMounted(loadPlan)
         <div class="modal-actions"><button type="button" class="secondary-button" :disabled="deleting" @click="deleteTarget = null">Anuluj</button><button type="button" class="delete-button" :disabled="deleting" @click="confirmDelete">{{ deleting ? 'Usuwanie...' : 'Tak, usuń' }}</button></div>
       </section>
     </div>
+    <Teleport to="body">
+      <div v-if="previewOpen" class="td-overlay" @click.self="closePreview" @keydown.esc="closePreview">
+        <section class="td-dialog" :class="{ 'td-preview': previewFile }" role="dialog" aria-modal="true" aria-labelledby="schedule-pdf-title">
+          <button type="button" class="td-close" aria-label="Zamknij" @click="closePreview">×</button>
+          <h2 id="schedule-pdf-title">{{ previewFile?.file_name || 'Dokumenty aktywności' }}</h2>
+          <div v-if="previewFiles.length > 1" class="schedule-pdf-list">
+            <button v-for="file in previewFiles" :key="file.id" type="button" :class="{ 'schedule-pdf-active': previewFile?.id === file.id }" @click="selectPreview(file)">{{ file.file_name }}</button>
+          </div>
+          <p v-if="previewError" class="td-error" role="alert">{{ previewError }}</p>
+          <p v-if="previewBusy && !previewUrl">Ładowanie dokumentu...</p>
+          <iframe v-if="previewUrl" :src="previewUrl" title="Podgląd dokumentu PDF"></iframe>
+          <div v-if="previewFile" class="td-dialog-actions">
+            <button type="button" class="td-primary" :disabled="previewBusy" @click="downloadPreview">Pobierz PDF</button>
+          </div>
+        </section>
+      </div>
+    </Teleport>
   </section>
 </template>
 
