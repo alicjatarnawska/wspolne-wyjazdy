@@ -50,7 +50,15 @@ const userId = computed(() => {
   return ''
 })
 const canEdit = file => role.value === 'ORGANIZER' || String(file.uploaded_by_user_id) === userId.value
-const filtered = computed(() => documents.value.filter(file => file.file_name.toLowerCase().includes(search.value.trim().toLowerCase())))
+const filtered = computed(() => {
+  const query = search.value.trim().toLowerCase()
+
+  return documents.value.filter(file =>
+    (file.file_name || '').toLowerCase().includes(query) ||
+    (file.uploaded_by_name || '').toLowerCase().includes(query) ||
+    (file.uploaded_by_email || '').toLowerCase().includes(query)
+  )
+})
 const pages = computed(() => Math.max(1, Math.ceil(filtered.value.length / pageSize)))
 const visible = computed(() => filtered.value.slice((page.value - 1) * pageSize, page.value * pageSize))
 watch(search, () => { page.value = 1 })
@@ -183,12 +191,12 @@ async function download(file, preview = false) {
         </div>
       </div>
       <div class="td-toolbar">
-        <input v-model="search" type="search" placeholder="Szukaj dokumentu..." aria-label="Szukaj dokumentu" />
+        <input v-model="search" type="search" placeholder="Szukaj dokumentu lub autora..." aria-label="Szukaj dokumentu lub autora" />
       </div>
     </div>
     <p v-if="error" class="td-error" role="alert">{{ error }} <button class="td-link" @click="load">Odśwież</button></p>
     <div v-if="loading" class="td-empty">Ładowanie dokumentów...</div>
-    <div v-else-if="!visible.length" class="td-empty"><strong>{{ search ? 'Nie znaleziono dokumentów' : 'Nie dodano jeszcze dokumentów' }}</strong><p>{{ search ? 'Zmień wyszukiwaną nazwę.' : 'Dodaj pierwszy dokument, aby udostępnić go uczestnikom wyjazdu.' }}</p></div>
+    <div v-else-if="!visible.length" class="td-empty"><strong>{{ search ? 'Nie znaleziono dokumentów' : 'Nie dodano jeszcze dokumentów' }}</strong><p>{{ search ? 'Zmień wyszukiwaną nazwę dokumentu lub autora.' : 'Dodaj pierwszy dokument, aby udostępnić go uczestnikom wyjazdu.' }}</p></div>
     <div v-else class="td-list">
       <article v-for="file in visible" :key="file.id" class="td-file">
         <div class="td-file-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 2h9l5 5v15H5z M14 2v6h5 M8 13h8 M8 17h8"/></svg><small>PDF</small></div>
