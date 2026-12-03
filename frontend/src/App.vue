@@ -10,6 +10,7 @@ import TripsView from './views/TripsView.vue'
 import CreateTripView from './views/CreateTripView.vue'
 import ProfileView from './views/ProfileView.vue'
 import TripDetailsView from './views/TripDetailsView.vue'
+import AdminView from './views/AdminView.vue'
 
 //pobranie aktualnej ścieżki z adresu URL
 const currentPath = ref(window.location.pathname)
@@ -19,6 +20,16 @@ function isLoggedIn() {
   return !!sessionStorage.getItem('token')
 }
 
+//sprawdzenie uprawnień administratora
+function isAdmin() {
+  try {
+    const user = JSON.parse(sessionStorage.getItem('user') || 'null')
+    return user?.is_admin === true
+  } catch {
+    return false
+  }
+}
+
 //aktualizacja ścieżki i sprawdzenie dostępu do strony
 function updatePath() {
   const path = window.location.pathname
@@ -26,6 +37,12 @@ function updatePath() {
   if (!isLoggedIn() && path !== '/login' && path !== '/register') {
     window.history.replaceState(null, '', '/login')
     currentPath.value = '/login'
+    return
+  }
+
+  if ((path === '/admin' || path === '/admin/') && !isAdmin()) {
+    window.history.replaceState(null, '', '/')
+    currentPath.value = '/'
     return
   }
 
@@ -84,6 +101,11 @@ onUnmounted(() => {
 
   <!-- profil użytkownika -->
   <ProfileView v-else-if="currentPath === '/profile'" />
+
+  <!-- panel administratora -->
+  <AdminView
+    v-else-if="(currentPath === '/admin' || currentPath === '/admin/') && isAdmin()"
+  />
 
   <!-- nieznane adresy -->
   <LoginView v-else />

@@ -1,13 +1,26 @@
 <script setup>
-// pobranie aktualnego adresu strony
+//pobranie aktualnego adresu strony
 const currentPath = window.location.pathname
 
-// sprawdzenie aktywnej zakładki
+//sprawdzenie aktywnej zakładki
 const isHomeActive = currentPath === '/'
 const isTripsActive = currentPath === '/trips' || currentPath.startsWith('/trips/')
 const isProfileActive = currentPath === '/profile'
+const isAdminActive = currentPath === '/admin' || currentPath === '/admin/'
 
-// wylogowanie użytkownika
+//sprawdzenie uprawnień administratora
+function checkAdmin() {
+  try {
+    const user = JSON.parse(sessionStorage.getItem('user') || 'null')
+    return user?.is_admin === true
+  } catch {
+    return false
+  }
+}
+
+const isAdmin = checkAdmin()
+
+//wylogowanie użytkownika
 function logout() {
   sessionStorage.removeItem('token')
   sessionStorage.removeItem('user')
@@ -87,6 +100,32 @@ function logout() {
         </svg>
 
         <span>Profil</span>
+      </a>
+
+      <!-- panel administratora -->
+      <a
+        v-if="isAdmin"
+        href="/admin"
+        class="nav-item"
+        :class="{ active: isAdminActive }"
+      >
+        <svg
+          class="nav-icon"
+          xmlns="http://www.w3.org/2000/svg"
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z" />
+          <path d="m9 12 2 2 4-4" />
+        </svg>
+
+        <span>Panel administratora</span>
       </a>
     </nav>
 
