@@ -7267,3 +7267,781 @@ tr:last-child td {
     margin-left: auto;
   }
 }
+
+@media (max-width: 800px) {
+    .sidebar {
+        position: relative;
+        top: auto;
+        left: auto;
+        width: 100%;
+        height: auto;
+        min-height: 0;
+        padding: 18px 16px 10px;
+        border-right: none;
+        border-bottom: 1px solid #e2e8f0;
+    }
+
+    .sidebar-header {
+        padding: 0 0 18px;
+    }
+
+    .brand-title {
+        position: static;
+        font-size: 23px;
+        text-align: center;
+    }
+
+    .sidebar-nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 6px;
+        padding: 0;
+    }
+
+    .sidebar-nav .nav-item {
+        width: auto;
+        justify-content: center;
+        padding: 10px 12px;
+        gap: 7px;
+        font-size: 13px;
+    }
+
+    .sidebar-footer {
+        margin-top: 10px;
+        padding: 6px 0 0;
+    }
+
+    .sidebar-footer .logout-btn {
+        width: auto;
+        margin: 0 auto;
+        padding: 8px 12px;
+        font-size: 13px;
+    }
+
+    .sidebar-nav .nav-item svg.nav-icon,
+    .sidebar-footer .logout-btn svg.nav-icon {
+        width: 17px;
+        height: 17px;
+    }
+
+    .trips-layout {
+        flex-direction: column;
+    }
+
+    .trips-content,
+    .trips-layout > .trips-content,
+    .create-trip-content,
+    .trip-details-main,
+    .home-main {
+        margin-left: 0;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        padding: 26px 20px 40px;
+    }
+
+    .trip-details-header {
+        flex-direction: column;
+        gap: 12px;
+        margin-bottom: 25px;
+    }
+
+    .trip-details-header h1 {
+        font-size: 28px;
+    }
+
+    .trip-role-badge {
+        margin-top: 0;
+    }
+
+    .trip-details-tabs {
+        width: 100%;
+        gap: 20px;
+        overflow-x: auto;
+        margin-bottom: 25px;
+    }
+
+    .trip-details-tabs button {
+        flex-shrink: 0;
+        white-space: nowrap;
+        font-size: 14px;
+    }
+
+    .trip-summary-grid,
+    .feature-layout,
+    .profile-stats-grid,
+    .ad-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .trip-panel,
+    .trip-description-card {
+        padding: 20px;
+        min-width: 0;
+    }
+
+    .trip-invite-form {
+        flex-wrap: wrap;
+    }
+
+    .trip-invite-form input {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .trip-member {
+        flex-wrap: wrap;
+    }
+
+    .trip-member-info {
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .trips-heading {
+        flex-wrap: wrap;
+        align-items: flex-start;
+    }
+
+    .trips-heading h1 {
+        position: static;
+        font-size: 28px;
+    }
+
+    .trips-create-btn {
+        position: static;
+        padding: 13px 18px;
+        font-size: 14px;
+    }
+
+    .trips-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .trips-search {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .trips-toolbar-selects {
+        width: 100%;
+        flex-wrap: wrap;
+    }
+
+    .trips-select-wrap {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .trips-select-wrap select {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .create-trip-content h1 {
+        font-size: 28px;
+        margin-bottom: 25px;
+    }
+
+    .form-row {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .create-trip-form {
+        gap: 20px;
+    }
+
+    .create-trip-actions {
+        flex-wrap: wrap;
+    }
+
+    .profile-tabs {
+        width: 100%;
+        margin-top: 25px;
+        overflow-x: auto;
+    }
+
+    .profile-tab {
+        flex-shrink: 0;
+        white-space: nowrap;
+    }
+
+    .trips-content > .profile-tab-card {
+        width: 100%;
+        padding: 22px;
+    }
+
+    .profile-user-info {
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .home-content {
+        gap: 28px;
+    }
+
+    .home-content .home-hero {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .home-hero h1 {
+        font-size: 30px;
+    }
+
+    .step-line {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .step-item:not(:last-child)::after {
+        display: none;
+    }
+
+    .calendar-scroll,
+    .table-wrap {
+        max-width: 100%;
+        overflow-x: auto;
+    }
+
+    .summary-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .modal,
+    .tasks-modal,
+    .expense-modal,
+    .expense-delete-modal,
+    .trip-member-modal,
+    .trip-management-modal,
+    .profile-modal,
+    .profile-delete-dialog,
+    .td-dialog {
+        max-width: 100%;
+        max-height: 90dvh;
+        overflow-y: auto;
+    }
+
+    .login-card {
+        flex-direction: column;
+    }
+
+    .mountain-panel {
+        width: 100%;
+        min-height: 220px;
+    }
+
+    .mountain-content {
+        top: 50%;
+        transform: translateY(-50%);
+    }
+
+    .mountain-content h1 {
+        font-size: 30px;
+        margin-bottom: 12px;
+    }
+
+    .mountain-content p {
+        font-size: 17px;
+        letter-spacing: 0;
+    }
+
+    .login-form {
+        padding: 30px 24px;
+    }
+
+    .form-content h2 {
+        font-size: 28px;
+        margin-bottom: 25px;
+    }
+}
+
+@media (max-width: 480px) {
+    .sidebar {
+        padding: 14px 10px 8px;
+    }
+
+    .brand-title {
+        font-size: 21px;
+    }
+
+    .sidebar-nav {
+        gap: 4px;
+    }
+
+    .sidebar-nav .nav-item {
+        font-size: 12px;
+        padding: 9px 7px;
+        gap: 5px;
+    }
+
+    .trips-content,
+    .trips-layout > .trips-content,
+    .create-trip-content,
+    .trip-details-main,
+    .home-main {
+        padding: 22px 14px 35px;
+    }
+
+    .trip-summary-grid,
+    .feature-layout,
+    .profile-stats-grid,
+    .ad-grid,
+    .tg-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .trip-details-header h1,
+    .trips-heading h1,
+    .create-trip-content h1,
+    .home-hero h1 {
+        font-size: 25px;
+    }
+
+    .trip-meta {
+        font-size: 13px;
+        gap: 8px;
+    }
+
+    .trip-meta-dot {
+        display: none;
+    }
+
+    .trip-panel,
+    .trip-description-card {
+        padding: 16px;
+    }
+
+    .trip-summary-item {
+        min-height: 120px;
+        padding: 18px;
+    }
+
+    .trip-invite-form {
+        flex-direction: column;
+    }
+
+    .trip-invite-form button {
+        width: 100%;
+    }
+
+    .trips-heading {
+        gap: 14px;
+    }
+
+    .trips-create-btn {
+        width: 100%;
+    }
+
+    .trips-card {
+        flex-wrap: wrap;
+        gap: 12px;
+        padding: 12px;
+    }
+
+    .trips-card-image {
+        width: 65px;
+        height: 60px;
+    }
+
+    .trips-card-details {
+        flex: 1;
+        overflow-wrap: anywhere;
+    }
+
+    .trips-role {
+        min-width: 0;
+        margin-left: auto;
+        padding: 7px 12px;
+        font-size: 11px;
+    }
+
+    .create-trip-actions {
+        flex-direction: column;
+    }
+
+    .create-trip-submit,
+    .create-trip-cancel {
+        width: 100%;
+    }
+
+    .form-group label {
+        font-size: 15px;
+    }
+
+    .form-group input,
+    .form-group textarea {
+        padding: 12px 14px;
+        font-size: 16px;
+        min-width: 0;
+    }
+
+    .profile-card,
+    .trips-content > .profile-tab-card {
+        padding: 16px;
+    }
+
+    .profile-user {
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    .profile-avatar {
+        width: 55px;
+        height: 55px;
+    }
+
+    .profile-user-info h2 {
+        font-size: 20px;
+    }
+
+    .profile-name-row {
+        flex-wrap: wrap;
+    }
+
+    .profile-upcoming-trip {
+        flex-wrap: wrap;
+        padding: 15px;
+    }
+
+    .profile-danger-zone {
+        padding: 16px;
+    }
+
+    .admin-dashboard .ad-banner {
+        padding: 18px;
+    }
+
+    .ad-footer {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .td-header,
+    .td-toolbar {
+        flex-wrap: wrap;
+        width: 100%;
+    }
+
+    .td-toolbar input {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .td-info {
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .share-row {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .expense-delete-actions {
+        grid-template-columns: 1fr;
+    }
+
+    .home-hero .home-edit-top {
+        width: 100%;
+        margin-left: 0;
+    }
+
+    .home-edit-toolbar {
+        justify-content: flex-start;
+    }
+
+    .mountain-panel {
+        min-height: 190px;
+    }
+
+    .mountain-content h1 {
+        font-size: 27px;
+    }
+
+    .mountain-content p {
+        font-size: 15px;
+    }
+
+    .login-form {
+        padding: 26px 20px;
+    }
+}
+
+@media (max-width: 800px) {
+    .trips-header,
+    .create-trip-header {
+        display: none;
+    }
+
+    .sidebar {
+        padding: 16px 20px 10px;
+    }
+
+    .sidebar-header {
+        padding: 0 0 12px;
+    }
+
+    .sidebar-nav {
+        gap: 8px;
+    }
+
+    .sidebar-footer {
+        margin-top: 6px;
+        padding-top: 5px;
+    }
+
+    .trips-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 14px;
+    }
+
+    .trips-search {
+        flex: 0 0 44px;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        height: 44px;
+        min-height: 44px;
+        max-height: 44px;
+    }
+
+    .trips-search input {
+        width: 100%;
+        height: 100%;
+    }
+
+    .trips-toolbar-selects {
+        display: flex;
+        width: 100%;
+        gap: 12px;
+    }
+
+    .trips-select-wrap {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .trips-select-wrap select {
+        width: 100%;
+        min-width: 0;
+    }
+}
+
+@media (min-width: 601px) and (max-width: 800px) {
+    .sidebar-nav .nav-item {
+        font-size: 15px;
+        padding: 10px 18px;
+    }
+
+    .sidebar-footer .logout-btn {
+        font-size: 14px;
+    }
+
+    .trips-content,
+    .trips-layout > .trips-content {
+        padding: 28px 24px 40px;
+    }
+
+    .trips-card {
+        padding: 14px 18px;
+        gap: 18px;
+    }
+
+    .trips-card-details h3 {
+        font-size: 19px;
+    }
+
+    .trips-card-date,
+    .trips-card-destination {
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 800px) {
+    .home-main {
+        padding: 30px 24px 40px;
+        min-height: auto;
+    }
+
+    .home-content {
+        gap: 30px;
+    }
+
+    .home-content .home-hero {
+        padding-bottom: 24px;
+        gap: 16px;
+    }
+
+    .home-hero h1 {
+        font-size: 29px;
+        margin-bottom: 12px;
+    }
+
+    .home-hero p {
+        font-size: 14px;
+        line-height: 1.7;
+    }
+
+    .how-section {
+        margin-top: 0;
+    }
+
+    .how-section .section-heading {
+        position: static;
+        margin-bottom: 28px;
+    }
+
+    .section-heading {
+        margin-bottom: 22px;
+    }
+
+    .section-heading h2 {
+        font-size: 21px;
+    }
+
+    .features-section {
+        padding-top: 26px;
+    }
+
+    .feature-item {
+        padding: 18px;
+        min-height: 125px;
+    }
+
+    .feature-copy p {
+        font-size: 13px;
+    }
+}
+
+@media (min-width: 601px) and (max-width: 800px) {
+    .step-line {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 24px;
+    }
+
+    .step-item:not(:last-child)::after {
+        display: block;
+        right: -20px;
+        top: 9px;
+        font-size: 22px;
+    }
+
+    .step-item h3 {
+        font-size: 15px;
+    }
+
+    .step-item p {
+        font-size: 13px;
+    }
+
+    .feature-layout {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+    }
+}
+
+@media (max-width: 600px) {
+    .home-main {
+        padding: 24px 16px 35px;
+    }
+
+    .home-content {
+        gap: 26px;
+    }
+
+    .home-hero h1 {
+        font-size: 25px;
+    }
+
+    .section-heading h2 {
+        font-size: 20px;
+    }
+
+    .step-line {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .step-item:not(:last-child)::after {
+        display: none;
+    }
+
+    .feature-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .feature-item {
+        min-height: auto;
+        padding: 18px;
+    }
+
+    .travel-tip {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .tip-label {
+        flex: none;
+    }
+}
+
+@media (max-width: 480px) {
+    .trips-card {
+        display: grid;
+        grid-template-columns: 58px minmax(0, 1fr);
+        column-gap: 14px;
+        row-gap: 8px;
+        padding: 14px;
+        min-height: auto;
+        align-items: center;
+    }
+
+    .trips-card-image {
+        width: 58px;
+        height: 58px;
+        grid-column: 1;
+        grid-row: 1 / 3;
+    }
+
+    .trips-card-details {
+        grid-column: 2;
+        min-width: 0;
+    }
+
+    .trips-card-details h3 {
+        font-size: 17px;
+        line-height: 1.3;
+        margin-bottom: 6px;
+    }
+
+    .trips-card-date,
+    .trips-card-destination {
+        font-size: 12px;
+        line-height: 1.5;
+        margin: 3px 0;
+    }
+
+    .trips-role {
+        grid-column: 2;
+        justify-self: start;
+        width: fit-content;
+        min-width: 0;
+        margin: 0;
+        padding: 5px 12px;
+        font-size: 10px;
+    }
+
+    .trips-content .trips-cards {
+        gap: 12px;
+    }
+
+    .trips-select-wrap select {
+        font-size: 12px;
+        padding-right: 22px;
+    }
+}
