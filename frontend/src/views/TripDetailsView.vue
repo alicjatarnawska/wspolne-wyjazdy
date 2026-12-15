@@ -157,7 +157,7 @@ async function leaveTrip() {
   tripActionBusy.value = true
   tripActionError.value = ''
   try {
-    await api(`/api/trips/${tripId}/leave`, { method: 'POST' })
+    await api(`/api/trips/${tripId}/members/me`, { method: 'DELETE' })
     window.location.href = '/trips'
   } catch (err) {
     tripActionError.value = err.message
