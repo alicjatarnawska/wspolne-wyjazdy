@@ -17,6 +17,7 @@ const hasMaxTwoDecimals = (value) => /^\d+(\.\d{1,2})?$/.test(String(value).trim
 
 // równoległe pobranie roli zalogowanego użytkownika oraz listy uczestników wyjazdu
 const getTripContext = async (tripId, userId) => {
+  // Rola użytkownika i lista uczestników są niezależne, więc pobieramy je równolegle.
   const [trip, members] = await Promise.all([
     getTripWithRole(tripId, userId),
     getTripMembersList(tripId),
@@ -75,6 +76,7 @@ const validateAndBuildShares = (
       return { error: 'Wydatek musi być przypisany do co najmniej jednego uczestnika.' };
     }
 
+    // Zbiór wykrywa duplikaty, a suma w groszach eliminuje błędy zmiennoprzecinkowe.
     const seenUsers = new Set();
     let sumGrosze = 0;
 
@@ -140,6 +142,7 @@ const validateAndBuildShares = (
     const baseShare = Math.floor(amountGrosze / count);
     const remainder = amountGrosze % count;
 
+    // Pozostałe grosze przypisujemy po jednym pierwszym uczestnikom, aby zachować dokładną sumę
     normalizedShares = targetIds.map((targetUserId, index) => {
       const shareGrosze = baseShare + (index < remainder ? 1 : 0);
       const defaultPaidStatus =
@@ -167,6 +170,7 @@ const validateAndBuildShares = (
 
 // Pobranie pojedynczego wydatku wraz z listą jego udziałów
 const getFullExpenseById = async (expenseId, tripId, dbClient = pool) => {
+  // Pobranie wydatku i udziałów równolegle pozwala złożyć pełny obiekt odpowiedzi
   const [expenseResult, sharesResult] = await Promise.all([
     dbClient.query(
       `SELECT
@@ -268,6 +272,7 @@ exports.getTripExpenses = async (req, res) => {
       ),
     ]);
 
+    // Grupujemy udziały, żeby dołączyć je do wydatków bez osobnego zapytania dla każdego
     const sharesByExpense = new Map();
     for (const share of sharesResult.rows) {
       if (!sharesByExpense.has(share.expense_id)) {
@@ -279,6 +284,7 @@ exports.getTripExpenses = async (req, res) => {
       });
     }
 
+    // Salda inicjujemy dla wszystkich uczestników, również tych bez przypisanych wydatków.
     const balanceMap = new Map();
     for (const member of members) {
       balanceMap.set(member.id, {
@@ -309,10 +315,12 @@ exports.getTripExpenses = async (req, res) => {
         if (balanceMap.has(s.user_id)) {
           const debtor = balanceMap.get(s.user_id);
           debtor.total_share_grosze += shareGrosze;
+          // Niezapłacony udział jest długiem uczestnika, chyba że to on opłacił wydatek
           if (!s.is_paid && s.user_id !== exp.paid_by_user_id) {
             debtor.unpaid_owed_grosze += shareGrosze;
           }
         }
+        // Płatnikowi naliczamy kwoty do otrzymania za cudze, nieopłacone udziały
         if (
           !s.is_paid &&
           exp.paid_by_user_id &&
@@ -330,6 +338,7 @@ exports.getTripExpenses = async (req, res) => {
       };
     });
 
+    // Saldo netto to kwota do otrzymania pomniejszona o własne nieopłacone zobowiązania
     const balances = Array.from(balanceMap.values()).map((b) => ({
       user_id: b.user_id,
       display_name: b.display_name,
@@ -383,6 +392,7 @@ exports.addExpense = async (req, res) => {
     }
 
     client = await pool.connect();
+    // Zapis wydatku i udziałów jest atomowy: niepowodzenie dowolnego kroku wycofa całą transakcję
     await client.query('BEGIN');
 
     const insertExpenseResult = await client.query(
@@ -456,6 +466,7 @@ exports.updateExpense = async (req, res) => {
       currentExpense.shares.map((s) => [s.user_id, s.is_paid])
     );
 
+    // Uzupełniamy brakujące pola wartościami bieżącymi, aby PATCH zmieniał tylko wskazane dane
     const mergedInput = {
       name: req.body.name !== undefined ? req.body.name : currentExpense.name,
       amount: req.body.amount !== undefined ? req.body.amount : currentExpense.amount,
@@ -554,6 +565,7 @@ exports.updateExpenseShareStatus = async (req, res) => {
 
     const expense = expenseResult.rows[0];
 
+    // Status może zmienić sam uczestnik, płatnik albo organizator wyjazdu
     const canChangeStatus =
       requesterId === targetUserId ||
       requesterId === expense.paid_by_user_id ||
@@ -574,6 +586,7 @@ exports.updateExpenseShareStatus = async (req, res) => {
       return res.status(404).json({ error: 'Nie znaleziono udziału tego użytkownika w wydatku.' });
     }
 
+    // Jeśli klient nie podał statusu wprost, przełączamy go na przeciwny
     const nextIsPaid =
       typeof req.body?.is_paid === 'boolean'
         ? req.body.is_paid
@@ -630,6 +643,7 @@ exports.deleteExpense = async (req, res) => {
       return res.status(404).json({ error: 'Nie znaleziono wydatku w tym wyjeździe.' });
     }
 
+    // Usuwać wydatek może osoba, która za niego zapłaciła lub organizator
     if (expenseResult.rows[0].paid_by_user_id !== userId && trip.my_role !== 'ORGANIZER') {
       return res.status(403).json({
         error: 'Tylko osoba płacąca za wydatek lub organizator może go usunąć.',
